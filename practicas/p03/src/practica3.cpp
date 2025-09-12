@@ -125,12 +125,16 @@ void CrearPiramideTriangular()
 
 void CreaVerticesPiramide(float factor)
 {
+	// La distancia desde el centro de un triángulo equilátero y
+	// los vértices es de ~ 0.57735
 	glm::vec4 triangle_vertex = glm::vec4(0.0f, 0.0f, -1.0f * 0.57735 * factor, 1.0f);
 
 	pyr_vertices[0].x = triangle_vertex.x;
 	pyr_vertices[0].y = triangle_vertex.y;
 	pyr_vertices[0].z = triangle_vertex.z;
 
+	// Gira 120 grados alrededor del eje Y para generar el
+	// triángulo equilatero
 	glm::mat4 rotation_trans = glm::mat4(1.0);
 	rotation_trans = glm::rotate(rotation_trans, glm::radians(120.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
@@ -359,36 +363,36 @@ int main()
 		r = glm::rotate(r, glm::radians(120.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
                 for (int i = 0; i < 4; i++) {
-		    for (int j = 0; j < 3; j++) {
+			for (int j = 0; j < 3; j++) {
 
-			    model = glm::mat4(1.0);
-			    model = glm::rotate(model, glm::radians(mainWindow.getrotax()), glm::vec3(1.0f, 0.0f, 0.0f));
-			    model = glm::rotate(model, glm::radians(mainWindow.getrotay()), glm::vec3(0.0f, 1.0f, 0.0f));
-			    model = glm::rotate(model, glm::radians(mainWindow.getrotaz()), glm::vec3(0.0f, 0.0f, 1.0f));
+				model = glm::mat4(1.0);
+				model = glm::rotate(model, glm::radians(mainWindow.getrotax()), glm::vec3(1.0f, 0.0f, 0.0f));
+				model = glm::rotate(model, glm::radians(mainWindow.getrotay()), glm::vec3(0.0f, 1.0f, 0.0f));
+				model = glm::rotate(model, glm::radians(mainWindow.getrotaz()), glm::vec3(0.0f, 0.0f, 1.0f));
 
-                            if (i > 0) {
-				    model = glm::rotate(model, glm::radians(120.0f*i), glm::vec3(0.0f, 1.0f, 0.0f));
-				    model = glm::translate(model, glm::vec3(0.0f, 0.577f, 0.45f));
-				    model = glm::rotate(model, glm::radians(-112.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-				    model = glm::rotate(model, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-			    }
+				if (i > 0) {
+					model = glm::rotate(model, glm::radians(120.0f*i), glm::vec3(0.0f, 1.0f, 0.0f));
+					model = glm::translate(model, glm::vec3(0.0f, 0.577f, 0.45f));
+					model = glm::rotate(model, glm::radians(-112.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+					model = glm::rotate(model, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+				}
 
-			    glm::vec3 v3 = glm::vec3(v.x, v.y, v.z);
-			    model = glm::translate(model, v3);
+				glm::vec3 v3 = glm::vec3(v.x, v.y, v.z);
+				model = glm::translate(model, v3);
 
-			    v = r * v;
-
-
-			    model = glm::rotate(model, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-
-			    glUniformMatrix4fv(uniformModel, 1, GL_FALSE, glm::value_ptr(model));		
-
-			    meshColorList[i]->RenderMeshColor();
+				v = r * v;
 
 
-			    glm::vec3 v;
+				model = glm::rotate(model, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
-		    }
+				glUniformMatrix4fv(uniformModel, 1, GL_FALSE, glm::value_ptr(model));		
+
+				meshColorList[i]->RenderMeshColor();
+
+
+				glm::vec3 v;
+
+			}
 		}
 
 		glUseProgram(0);
