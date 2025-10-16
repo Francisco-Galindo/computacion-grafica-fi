@@ -399,17 +399,14 @@ int main()
 
 
 		// Faros del coche
-		model = glm::translate(model, glm::vec3(-130.0f, 0.0f, 70.0f));
-		lightpos = model * glm::vec4(0.0f);
+		model = glm::translate(model, glm::vec3(-130.0f + mainWindow.getCarPos(), 0.0f, 70.0f));
+		lightpos = model * glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
 		spotLights[2].SetPos(lightpos);
 
 		model = modelcuerpo;
-		model = glm::translate(model, glm::vec3(-130.0f, 0.0f, -70.0f));
-		lightpos = model * glm::vec4(0.0f);
+		model = glm::translate(model, glm::vec3(-130.0f + mainWindow.getCarPos(), 0.0f, -70.0f));
+		lightpos = model * glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
 		spotLights[3].SetPos(lightpos);
-
-		// spotLights[2].SetPos(glm::vec3(mainWindow.getCarPos() - 3.0f, 1.0f, -9.25f));
-		// spotLights[3].SetPos(glm::vec3(mainWindow.getCarPos() - 3.0f, 1.0f, -13.5f));
 
 
 		// Cofre
@@ -485,9 +482,10 @@ int main()
 		Blackhawk_M.RenderModel();
 
 		// Luz blackhawk
-		model = glm::translate(model, glm::vec3(-1.0f, 1.5f, -0.5f));
-		lightpos = model * glm::vec4(0.0f);
+		model = glm::translate(model, glm::vec3(0.0f, 2.75f, 0.5f));
+		lightpos = model * glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
 		spotLights[1].SetPos(lightpos);
+
 
 		// Lampara
 		model = glm::mat4(1.0);
